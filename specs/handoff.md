@@ -38,7 +38,7 @@
 - **NEEDS_RETRY 要寫原因**：缺什麼、哪裡矛盾、回哪站補，不要只寫「再試一次」。
 - **Cue 派工有兩種**：Slack @cue（純文字 @cue，n8n 收到後發信給 Cue，回覆經 Manus 回到 Thread）或直接 mail（回信進信箱，由 PM 轉貼進 Thread 留紀錄）。下一站的 agent 直接讀前手交接狀態繼續執行。
 - **Muse 不進生產線，擔任 W10 PM**：任務協調＋專案 PM，在主對話對齊，派單與進度回報經 Slack thread。Slack @ 喚醒不穩定，不納入面向前端使用者的自動化流程。
-- **Repo handoff 紀錄由 PM 維護（每站結束後立即做，不可拖到結案後補）**：每站結束後，PM 把 Thread �裡的 HANDOFF Block 彙整進 Repo `docs/handoffs/<job-id>.md`，再推上 develop（Muse 經 connector 推；封閉式 Agent 仍禁止直接 commit／push，見 §2 自檢條）。**適用範圍：W10、期末專題、所有 D 範例教案。**
+- **Repo handoff 紀錄由 PM 維護（每站結束後立即做，不可拖到結案後補）**：每站結束後，PM 把 Thread 裡的 HANDOFF Block 彙整進 Repo `docs/handoffs/<job-id>.md`，再推上 develop（Muse 經 connector 推；封閉式 Agent 仍禁止直接 commit／push，見 §2 自檢條）。**適用範圍：W10、期末專題、所有 D 範例教案。**
 
 - **所有 PR／issue／merge 都要留名**：所有 agent 都用同一個 GitHub 帳號（nickyxu1985）操作，GitHub 顯示的 author／merged_by 永遠是那個帳號，看不出實際是誰做的。規則：PR 內文開頭標明執行者（`By <agent>`，例如 By Muse (PM)／By Hark／By Instinct／By Cue）；issue 同；merge 時在 PR 留言或 merge commit 註明執行者；commit 訊息結尾加 `By <agent>`（Hark 已有此慣例）。沒留名的操作視為未完成交接。2026-11-19 實例：PR #2／#3 的 merge 經 Muse 連接執行，卻只顯示 nickyxu1985／web-flow，沒留 Muse 的名字，事後無法確認是誰按的——此規則就是補這個洞。
 
