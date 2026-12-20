@@ -140,26 +140,27 @@ async function runGatekeeper(env, topic, audience) {
       { role: 'system', content: '你是嚴格的內容守門員，只輸出 JSON，決定不了就擋下。' },
       { role: 'user', content: prompt },
     ],
-    max_tokens: 200,
+    max_tokens: 512,
   });
 
   const raw = typeof aiRes === 'string' ? aiRes : aiRes?.response ?? '';
-  // 從回應中萃取第一個 JSON 物件（模型常在 JSON 前後加說明文字）
-  const match = String(raw).match(/\{[\s\S]*?\}/);
-
-  if (match) {
-    try {
-      const g = JSON.parse(match[0]);
-      if (g.verdict === 'pass' && typeof g.clean_topic === 'string') {
-        const cleanTopic = g.clean_topic.trim();
-        if (cleanTopic && countChars(cleanTopic) <= CLEAN_TOPIC_MAX_CHARS) {
-          return { ok: true, cleanTopic };
-        }
+  // 模型可能回傳已解析物件、或 JSON 前後夾說明文字/程式碼圍欄：逐一嘗試每個 {...} 候選
+  const candidates = [];
+  if (raw && typeof raw === 'object') candidates.push(raw);
+  const text = String(raw).replace(/```(?:json)?/gi, '');
+  for (const m of text.matchAll(/\{[^{}]*\}/g)) {
+    try { candidates.push(JSON.parse(m[0])); } catch (e) { /* 繼續下一個候選 */ }
+  }
+  for (const g of candidates) {
+    const verdict = String(g?.verdict || '').toLowerCase();
+    if (verdict === 'pass') {
+      const cleanTopic = String(g.clean_topic || topic).trim();
+      if (cleanTopic && countChars(cleanTopic) <= CLEAN_TOPIC_MAX_CHARS) {
+        return { ok: true, cleanTopic };
       }
-      return { ok: false, code: 'content_rejected' };
-    } catch (e) {
-      // JSON 解析失敗 -> fail closed
+      return { ok: true, cleanTopic: topic.slice(0, CLEAN_TOPIC_MAX_CHARS) };
     }
+    if (verdict === 'reject') return { ok: false, code: 'content_rejected' };
   }
   // 無法判定時一律擋下（fail closed），不放行
   return { ok: false, code: 'gatekeeper_unverifiable' };
