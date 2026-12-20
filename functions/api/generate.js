@@ -23,7 +23,7 @@ const DURATION_MAX = 240;
 const AI_DAILY_LIMIT = 100;        // 每日 Workers AI 審核次數上限
 const LESSONS_DAILY_LIMIT = 20;    // 每日派單（jobs）上限
 const IP_DAILY_LIMIT = 3;          // 單一 IP 每日生成上限
-const GATEKEEPER_MODEL = '@cf/meta/llama-3.1-8b-instruct';
+const GATEKEEPER_MODEL = '@cf/meta/llama-3.1-8b-instruct-fast';
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
