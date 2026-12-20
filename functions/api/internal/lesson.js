@@ -20,7 +20,7 @@ const WIKI_ID_MAX = 100;
 const HTML_MAX_CHARS = 500000;
 const NOTE_MAX_CHARS = 200000;
 const AUDIENCES = ['elementary', 'junior', 'senior'];
-const STYLES = ['story', 'hands_on', 'exam', 'visual'];
+const STYLES = ['story', 'hands_on', 'exam', 'visual', 'lecture', 'inquiry', 'game'];
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
