@@ -217,7 +217,7 @@
 
   // ---- 最近 10 筆教案（GET /api/lessons/recent）＋分類篩選 ----
   var AUDIENCE_LABELS = { elementary: '國小', junior: '國中', senior: '高中' };
-  var STYLE_LABELS = { story: '故事引導', hands_on: '實作演練', exam: '重點攻略', visual: '圖解速覽' };
+  var STYLE_LABELS = { story: '故事引導', hands_on: '實作演練', exam: '重點攻略', visual: '圖解速覽', lecture: '系統講述', inquiry: '探究提問', game: '遊戲互動' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
