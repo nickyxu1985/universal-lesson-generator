@@ -19,3 +19,6 @@ migrations_dir = "migrations"
 [[r2_buckets]]
 binding = "WIKI_BUCKET"
 bucket_name = "universal-lesson-generator-wiki"
+
+[vars]
+N8N_WEBHOOK_URL = "https://n8n.penghu.cyou/webhook/lesson-generate"
