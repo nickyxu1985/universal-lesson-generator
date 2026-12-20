@@ -15,7 +15,7 @@ const CORS_HEADERS = {
 
 // SPEC 常數（§4 第一層硬限制）
 const AUDIENCES = ['elementary', 'junior', 'senior'];
-const STYLES = ['story', 'hands_on', 'exam', 'visual'];
+const STYLES = ['story', 'hands_on', 'exam', 'visual', 'lecture', 'inquiry', 'game'];
 const TOPIC_MAX_CHARS = 40;
 const CLEAN_TOPIC_MAX_CHARS = 15;
 const DEFAULT_DURATION = 50;
