@@ -1,6 +1,16 @@
 # universal-lesson-generator — 萬用教案生成器
 
-> 零月費、系統與資料解耦的自動化教案生成平台。老師輸入主題、選受眾與風格，系統檢索既有知識庫（LLM-Wiki）；沒有資料就由 AI Agent 蒐集 5 篇以上官方／技術文件結構化入庫，最終產出教學 HTML 簡報；期末再加 Obsidian 教師詳案。
+> 零月費、系統與資料解耦的自動化教案生成平台。老師輸入主題、選受眾與風格，系統檢索既有知識庫（LLM-Wiki）；沒有資料就由 AI Agent 蒐集 5 篇以上官方／技術文件結構化入庫，最終產出互動 HTML 簡報、教師詳案與 Wiki 三項。
+
+## 目前狀態（2026-12-21，期末簡報繳交）
+
+- **系統**：https://universal-lesson-generator.pages.dev（Cloudflare Pages＋D1＋R2，production branch = develop）
+- **Demo 影片**：https://youtu.be/wyEY08WmNFA（69 秒）
+- **Obsidian 知識庫**：https://obsidian-publish-poc.pages.dev（教師詳案與 Wiki 發布站；首頁卡片「詳案」直連該教案頁，另有 MD 檔下載）
+- **成品**：9 份教案，涵蓋國小／國中／高中三學段（visual 圖解版為主，含 1 份 inquiry 探究版），首頁可點閱簡報與詳案。
+- **教學風格**：story／hands_on／exam／visual／lecture／inquiry／game 七種，前端下拉、後端驗證、D1 CHECK 已全對齊。
+- **流程**：輸入主題與受眾（學段）→ Cloudflare 前端與閘道（Turnstile 機器人驗證＋Workers AI `@cf/meta/llama-3.1-8b-instruct-fast` 主題檢查＋每日限額）→ n8n 調度中心在 Slack 開討論串派工（1 Job = 1 Thread，串裡 @ 訊息由 n8n 轉發給對應 AGENT 喚醒）→ 內容製作（判定年級科目→查來源：K12 查均一、非課綱查官方文件→Cue 整理知識庫→Instinct 先驗證→Muse 製作簡報與詳案）→ Instinct 獨立驗證後上線。
+- **main 分支**：2026-12-21 已合併 develop（PR #18）。
 
 ## 現在是哪個階段：期末專案基建（W10 已繳交）
 
