@@ -219,6 +219,24 @@
   var AUDIENCE_LABELS = { elementary: '國小', junior: '國中', senior: '高中' };
   var STYLE_LABELS = { story: '故事引導', hands_on: '實作演練', exam: '重點攻略', visual: '圖解速覽', lecture: '系統講述', inquiry: '探究提問', game: '遊戲互動' };
 
+
+  var OBSIDIAN_NOTES = {
+    'lsn_job_20261123_32bd5a': '教師詳案-三角形',
+    'lsn_job_20261123_f60f9b': '教師詳案-小數',
+    'lsn_job_20261124_6c206a': '教師詳案-水生生物與環境',
+    'lsn_job_20261124_70505d': '教師詳案-譬喻修辭',
+    'lsn_job_20261126_3654d6': '教師詳案-整數四則計算',
+    'lsn_job_20261220_6752c1': '教師詳案-加減分數',
+    'lsn_job_20261220_01eeff': '教師詳案-大航海時代的澎湖',
+    'lsn_job_20261220_923444': '教師詳案-澎湖玄武岩',
+    'lsn_job_20261220_10b689': '教師詳案-澎湖玄武岩與菜宅（探究版）'
+  };
+  function obsidianNoteUrl(id) {
+    var name = OBSIDIAN_NOTES[id];
+    return name ? 'https://obsidian-publish-poc.pages.dev/' + encodeURIComponent(name)
+                : '/api/lessons/' + encodeURIComponent(id) + '/note';
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -251,7 +269,8 @@
             '<span class="tag">' + (STYLE_LABELS[it.style] || esc(it.style)) + '</span>' + cat +
             '<div class="meta">' + esc(it.created_at || '') + '</div>' +
             '<div class="links"><a href="/s/' + encodeURIComponent(it.id) + '">簡報</a> · ' +
-            '<a href="/api/lessons/' + encodeURIComponent(it.id) + '/note" target="_blank" rel="noopener">詳案</a></div>';
+            '<a href="' + obsidianNoteUrl(it.id) + '" target="_blank" rel="noopener">詳案</a> · ' +
+            '<a href="/api/lessons/' + encodeURIComponent(it.id) + '/note" target="_blank" rel="noopener">MD 檔</a></div>';
           grid.appendChild(card);
         });
         // 分類篩選 chips
